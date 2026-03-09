@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MarketPro 14.1 Ultimate 🚀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#ff5722;--primary-dark:#e64a19;--secondary:#ff9800;--bg-light:#f8f9fa;--bg-dark:#0f0f0f;--card-light:#ffffff;--card-dark:#1a1a1a;--text-light:#333;--text-dark:#f5f5f5;--success:#4caf50;--warning:#ffc107;--danger:#f44336;--shadow:0 4px 20px rgba(0,0,0,0.1);--shadow-dark:0 4px 20px rgba(0,0,0,0.5);--radius:16px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg-light);color:var(--text-light);transition:var(--transition);padding-bottom:80px;overflow-x:hidden}
+body.dark-mode{background:var(--bg-dark);color:var(--text-dark)}
+header{position:fixed;top:0;width:100%;background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:white;padding:15px 20px;z-index:1000;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:8px}
+header .actions{display:flex;gap:15px;align-items:center}
+header .actions i{font-size:1.3rem;cursor:pointer;position:relative}
+.cart-badge{position:absolute;top:-8px;right:-8px;background:var(--danger);color:white;font-size:0.7rem;padding:2px 6px;border-radius:10px;font-weight:600;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.search-container{position:sticky;top:60px;background:var(--bg-light);padding:15px;z-index:100;transition:var(--transition)}
+.dark-mode .search-container{background:var(--bg-dark)}
+.search-box{display:flex;align-items:center;background:var(--card-light);border-radius:50px;padding:12px 20px;box-shadow:var(--shadow);border:2px solid transparent;transition:var(--transition)}
+.dark-mode .search-box{background:var(--card-dark)}
+.search-box:focus-within{border-color:var(--primary);transform:translateY(-2px)}
+.search-box i{color:#999;margin-right:10px}
+.search-box input{border:none;background:none;outline:none;width:100%;font-size:0.95rem;color:inherit}
+.banner-container{position:relative;padding:0 15px;margin-top:10px}
+.banner{width:100%;height:180px;border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.banner-slide{position:absolute;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:white;opacity:0;transition:opacity 0.5s}
+.banner-slide.active{opacity:1}
+.banner-slide:nth-child(1){background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+.banner-slide:nth-child(2){background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%)}
+.banner-slide:nth-child(3){background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
+.banner-content h2{font-size:1.8rem;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+.banner-content p{font-size:1rem;opacity:0.9}
+.banner-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ccc;cursor:pointer;transition:var(--transition)}
+.dot.active{background:var(--primary);width:24px;border-radius:4px}
+.section-title{padding:20px 15px 10px;font-size:1.1rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.kategori-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 15px}
+.kat{background:var(--card-light);padding:20px 10px;border-radius:var(--radius);text-align:center;cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);border:2px solid transparent;position:relative;overflow:hidden}
+.dark-mode .kat{background:var(--card-dark)}
+.kat::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:0.5s}
+.kat:hover::before{left:100%}
+.kat:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:0 8px 25px rgba(255,87,34,0.3)}
+.kat i{font-size:2rem;margin-bottom:8px;display:block;color:var(--primary)}
+.kat span{font-size:0.8rem;font-weight:500;display:block}
+.produk-section{padding:0 15px}
+.grid-produk{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.produk{background:var(--card-light);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative}
+.dark-mode .produk{background:var(--card-dark)}
+.produk:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,0.15)}
+.produk-img-container{position:relative;height:150px;overflow:hidden}
+.produk img{width:100%;height:100%;object-fit:cover;transition:var(--transition)}
+.produk:hover img{transform:scale(1.1)}
+.discount-label{position:absolute;top:10px;left:10px;background:var(--danger);color:white;padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;z-index:2}
+.wishlist-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.9);border:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);z-index:2}
+.wishlist-btn:hover,.wishlist-btn.active{background:var(--danger);color:white}
+.produk-info{padding:12px}
+.produk-info h4{font-size:0.9rem;margin-bottom:8px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.produk-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.harga{font-weight:700;color:var(--primary);font-size:1rem}
+.harga-original{text-decoration:line-through;color:#999;font-size:0.8rem;margin-left:5px}
+.rating{display:flex;align-items:center;gap:3px;font-size:0.8rem;color:var(--warning)}
+.rating span{color:#666;margin-left:3px}
+.produk-actions{display:flex;gap:8px}
+.produk-actions button{flex:1;padding:8px;border:none;border-radius:8px;cursor:pointer;font-size:0.8rem;font-weight:600;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:5px}
+.btn-detail{background:#f0f0f0;color:var(--text-light)}
+.dark-mode .btn-detail{background:#333;color:var(--text-dark)}
+.btn-cart{background:var(--primary);color:white}
+.btn-cart:hover{background:var(--primary-dark);transform:scale(1.05)}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);backdrop-filter:blur(5px);justify-content:center;align-items:flex-end;z-index:2000;opacity:0;transition:opacity 0.3s}
+.modal.active{opacity:1}
+.modal-content{background:var(--card-light);width:100%;max-height:90vh;border-radius:var(--radius) var(--radius) 0 0;overflow-y:auto;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1)}
+.dark-mode .modal-content{background:var(--card-dark)}
+.modal.active .modal-content{transform:translateY(0)}
+.modal-header{position:sticky;top:0;background:var(--card-light);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;z-index:10}
+.dark-mode .modal-header{background:var(--card-dark);border-bottom-color:#333}
+.modal-header h3{font-size:1.2rem}
+.close{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);background:#f0f0f0}
+.dark-mode .close{background:#333}
+.close:hover{background:var(--danger);color:white;transform:rotate(90deg)}
+.detail-img{width:100%;height:300px;object-fit:cover}
+.detail-info{padding:20px}
+.detail-header{margin-bottom:15px}
+.detail-header h2{font-size:1.5rem;margin-bottom:10px}
+.detail-meta{display:flex;gap:15px;margin-bottom:15px;flex-wrap:wrap}
+.detail-meta span{display:flex;align-items:center;gap:5px;font-size:0.9rem;color:#666}
+.dark-mode .detail-meta span{color:#aaa}
+.detail-harga{font-size:1.8rem;font-weight:700;color:var(--primary);margin-bottom:15px}
+.detail-desc{line-height:1.6;color:#666;margin-bottom:20px}
+.dark-mode .detail-desc{color:#aaa}
+.detail-actions{display:flex;gap:10px;padding:20px;background:var(--bg-light);position:sticky;bottom:0}
+.dark-mode .detail-actions{background:var(--bg-dark)}
+.btn-beli{flex:2;padding:15px;background:var(--primary);color:white;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-beli:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 5px 20px rgba(255,87,34,0.4)}
+.btn-wishlist-detail{flex:1;padding:15px;background:white;border:2px solid #ddd;border-radius:12px;cursor:pointer;transition:var(--transition)}
+.dark-mode .btn-wishlist-detail{background:var(--card-dark);border-color:#444}
+.btn-wishlist-detail:hover,.btn-wishlist-detail.active{border-color:var(--danger);color:var(--danger)}
+.cart-item{display:flex;gap:15px;padding:15px;background:var(--bg-light);margin:10px;border-radius:12px;position:relative;animation:slideIn 0.3s}
+.dark-mode .cart-item{background:rgba(255,255,255,0.05)}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:10px}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:0.95rem;margin-bottom:5px}
+.cart-item-info .harga{font-size:1rem}
+.cart-item-actions{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.dark-mode .qty-btn{background:var(--card-dark);border-color:#444}
+.qty-btn:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.delete-item{position:absolute;top:10px;right:10px;color:var(--danger);cursor:pointer;padding:5px}
+.cart-summary{padding:20px;background:var(--bg-light);border-top:1px solid #eee}
+.dark-mode .cart-summary{background:var(--bg-dark);border-top-color:#333}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.95rem}
+.summary-row.total{font-size:1.2rem;font-weight:700;color:var(--primary);padding-top:10px;border-top:2px dashed #ddd}
+.dark-mode .summary-row.total{border-top-color:#444}
+.form-group{margin-bottom:15px;padding:0 20px}
+.form-group label{display:block;margin-bottom:5px;font-size:0.9rem;font-weight:500}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;font-size:0.95rem;transition:var(--transition);background:var(--card-light);color:inherit}
+.dark-mode .form-group input,.dark-mode .form-group textarea,.dark-mode .form-group select{background:var(--card-dark);border-color:#444}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--primary)}
+.form-group small{color:#666;font-size:0.8rem}
+.invoice-container{padding:20px;background:white;margin:20px;border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+.dark-mode .invoice-container{background:var(--card-dark)}
+.invoice-header{text-align:center;margin-bottom:20px;padding-bottom:20px;border-bottom:2px dashed #ddd}
+.dark-mode .invoice-header{border-bottom-color:#444}
+.invoice-logo{font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:5px}
+.invoice-meta{font-size:0.85rem;color:#666}
+.dark-mode .invoice-meta{color:#aaa}
+.invoice-items{margin:20px 0}
+.invoice-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.dark-mode .invoice-item{border-bottom-color:#333}
+.invoice-total{margin-top:15px;padding-top:15px;border-top:2px solid #333;font-size:1.2rem;font-weight:700;display:flex;justify-content:space-between}
+.status-badge{display:inline-block;padding:5px 15px;border-radius:20px;font-size:0.8rem;font-weight:600;margin-top:10px}
+.status-pending{background:#fff3e0;color:#e65100}
+.dark-mode .status-pending{background:rgba(255,87,34,0.2)}
+.invoice-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.invoice-actions button{padding:12px;border:none;border-radius:10px;cursor:pointer;font-weight:600;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa{background:#25d366;color:white}
+.btn-wa:hover{background:#128c7e;transform:translateY(-2px)}
+.btn-print{background:#333;color:white}
+.dark-mode .btn-print{background:#555}
+.btn-print:hover{background:#555}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:#333;color:white;padding:12px 24px;border-radius:50px;font-size:0.9rem;z-index:3000;opacity:0;transition:all 0.3s;display:flex;align-items:center;gap:10px;box-shadow:0 5px 20px rgba(0,0,0,0.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--success)}
+.toast.error{background:var(--danger)}
+.testimoni,.aktivitas{margin:15px;padding:20px;background:var(--card-light);border-radius:var(--radius);box-shadow:var(--shadow)}
+.dark-mode .testimoni,.dark-mode .aktivitas{background:var(--card-dark)}
+.testimoni h4,.aktivitas h4{margin-bottom:15px;display:flex;align-items:center;gap:8px}
+.testimoni-item,.aktivitas-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.dark-mode .testimoni-item,.dark-mode .aktivitas-item{border-bottom-color:#333}
+.testimoni-item:last-child,.aktivitas-item:last-child{border-bottom:none}
+.user-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:0.9rem}
+.aktivitas-avatar{width:40px;height:40px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;color:#1976d2}
+.dark-mode .aktivitas-avatar{background:rgba(25,118,210,0.2)}
+.nav{position:fixed;bottom:0;width:100%;background:var(--card-light);display:flex;justify-content:space-around;padding:10px 0 25px;border-top:1px solid #f0f0f0;z-index:1000;box-shadow:0 -5px 20px rgba(0,0,0,0.1)}
+.dark-mode .nav{background:var(--card-dark);border-top-color:#333}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:var(--transition);padding:5px 15px;border-radius:12px;color:#999}
+.nav-item:hover,.nav-item.active{color:var(--primary);background:rgba(255,87,34,0.1)}
+.nav-item i{font-size:1.3rem}
+.nav-item span{font-size:0.7rem;font-weight:500}
+.sub-kategori-list{padding:20px}
+.sub-item{display:flex;align-items:center;justify-content:space-between;padding:15px;margin-bottom:10px;background:var(--bg-light);border-radius:12px;cursor:pointer;transition:var(--transition)}
+.dark-mode .sub-item{background:rgba(255,255,255,0.05)}
+.sub-item:hover{background:rgba(255,87,34,0.1);transform:translateX(5px)}
+.sub-item i{color:var(--primary)}
+.filter-tags{display:flex;gap:10px;padding:0 15px 15px;overflow-x:auto;scrollbar-width:none}
+.filter-tags::-webkit-scrollbar{display:none}
+.filter-tag{padding:8px 16px;background:var(--card-light);border:1px solid #e0e0e0;border-radius:20px;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:var(--transition)}
+.dark-mode .filter-tag{background:var(--card-dark);border-color:#444}
+.filter-tag:hover,.filter-tag.active{background:var(--primary);color:white;border-color:var(--primary)}
+@media(min-width:768px){.kategori-grid{grid-template-columns:repeat(4,1fr)}.grid-produk{grid-template-columns:repeat(3,1fr)}.modal{align-items:center}.modal-content{max-width:500px;border-radius:var(--radius);max-height:85vh}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeIn 0.5s ease-out}
+.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.hide-scrollbar::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-rocket"></i> MarketPro 14.1</h1>
+    <div class="actions">
+        <i class="fas fa-search" onclick="focusSearch()"></i>
+        <div style="position:relative" onclick="openCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </div>
+    </div>
+</header>
+
+<div class="search-container">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari produk, kategori, atau brand..." onkeyup="searchProduk(this.value)">
+    </div>
+</div>
+
+<div class="banner-container">
+    <div class="banner" id="banner">
+        <div class="banner-slide active">
+            <div class="banner-content">
+                <h2>🔥 Flash Sale</h2>
+                <p>Diskon hingga 70% hari ini!</p>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <div class="banner-content">
+                <h2>🆕 Produk Baru</h2>
+                <p>Temukan gadget terbaru 2024</p>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <div class="banner-content">
+                <h2>🚚 Gratis Ongkir</h2>
+                <p>Untuk pembelian di atas Rp 100.000</p>
+            </div>
+        </div>
+    </div>
+    <div class="banner-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+</div>
+
+<div class="section-title">
+    <span>Kategori Produk</span>
+    <span style="font-size:0.85rem;color:var(--primary);cursor:pointer">Lihat Semua <i class="fas fa-chevron-right"></i></span>
+</div>
+
+<div class="kategori-grid" id="kategoriPage">
+    <div class="kat" onclick="showSub('produkDigital')"><i class="fas fa-laptop-code"></i><span>Produk Digital</span></div>
+    <div class="kat" onclick="showSub('elektronik')"><i class="fas fa-mobile-alt"></i><span>Elektronik</span></div>
+    <div class="kat" onclick="showSub('fashion')"><i class="fas fa-tshirt"></i><span>Fashion</span></div>
+    <div class="kat" onclick="showSub('kendaraan')"><i class="fas fa-car"></i><span>Kendaraan</span></div>
+    <div class="kat" onclick="showSub('perhiasan')"><i class="fas fa-gem"></i><span>Perhiasan</span></div>
+    <div class="kat" onclick="showSub('sembako')"><i class="fas fa-shopping-basket"></i><span>Sembako</span></div>
+    <div class="kat" onclick="showSub('investasi')"><i class="fas fa-chart-line"></i><span>Investasi</span></div>
+    <div class="kat" onclick="showSub('pinjaman')"><i class="fas fa-hand-holding-usd"></i><span>Pinjaman</span></div>
+    <div class="kat" onclick="showSub('kecantikan')"><i class="fas fa-spa"></i><span>Kecantikan</span></div>
+</div>
+
+<div class="section-title">
+    <span>Produk Populer</span>
+    <div class="filter-tags hide-scrollbar">
+        <span class="filter-tag active" onclick="filterProduk('all',this)">Semua</span>
+        <span class="filter-tag" onclick="filterProduk('digital',this)">Digital</span>
+        <span class="filter-tag" onclick="filterProduk('elektronik',this)">Elektronik</span>
+        <span class="filter-tag" onclick="filterProduk('fashion',this)">Fashion</span>
+        <span class="filter-tag" onclick="filterProduk('promo',this)">Promo</span>
+    </div>
+</div>
+
+<div class="produk-section">
+    <div class="grid-produk" id="produkPage"></div>
+</div>
+
+<div class="testimoni animate-in">
+    <h4><i class="fas fa-comments"></i> Testimoni Pelanggan</h4>
+    <div class="testimoni-item">
+        <div class="user-avatar">R</div>
+        <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>Rina Susanti</strong>
+                <span style="color:var(--warning)">★★★★★</span>
+            </div>
+            <small style="color:#666">Barang cepat sampai dan sesuai deskripsi! Recommended seller 👍</small>
+        </div>
+    </div>
+    <div class="testimoni-item">
+        <div class="user-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">A</div>
+        <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>Andi Wijaya</strong>
+                <span style="color:var(--warning)">★★★★☆</span>
+            </div>
+            <small style="color:#666">Harga bersaing dan pelayanan ramah. Packaging aman!</small>
+        </div>
+    </div>
+</div>
+
+<div class="aktivitas animate-in">
+    <h4><i class="fas fa-bell"></i> Aktivitas Terbaru</h4>
+    <div class="aktivitas-item">
+        <div class="aktivitas-avatar"><i class="fas fa-headphones"></i></div>
+        <div><strong>Rina</strong> baru saja membeli <span style="color:var(--primary)">Headset Gaming</span><br><small style="color:#999">2 menit yang lalu</small></div>
+    </div>
+    <div class="aktivitas-item">
+        <div class="aktivitas-avatar" style="background:#fce4ec;color:#c2185b"><i class="fas fa-battery-full"></i></div>
+        <div><strong>Andi</strong> baru saja membeli <span style="color:var(--primary)">Power Bank 20000mAh</span><br><small style="color:#999">5 menit yang lalu</small></div>
+    </div>
+</div>
+
+<div style="height:100px"></div>
+
+<div class="modal" id="subModal" onclick="closeModalOnBackdrop(event,'subModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="subTitle">Kategori</h3>
+            <div class="close" onclick="closeSub()"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="sub-kategori-list" id="subKategori"></div>
+    </div>
+</div>
+
+<div class="modal" id="detailModal" onclick="closeModalOnBackdrop(event,'detailModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Detail Produk</h3>
+            <div class="close" onclick="closeDetail()"><i class="fas fa-times"></i></div>
+        </div>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<div class="modal" id="cartModal" onclick="closeModalOnBackdrop(event,'cartModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h3>
+            <div class="close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+            <div class="summary-row"><span>Subtotal</span><span id="subtotalCart">Rp 0</span></div>
+            <div class="summary-row">
+                <span>Ongkir</span>
+                <span>
+                    <select id="ongkirSelect" onchange="updateCartTotal()" style="border:none;background:transparent;color:inherit;font-size:0.9rem">
+                        <option value="10000">Reguler - Rp 10.000</option>
+                        <option value="20000">Express - Rp 20.000</option>
+                        <option value="0">Gratis Ongkir</option>
+                    </select>
+                </span>
+            </div>
+            <div class="summary-row total"><span>Total</span><span id="totalCart">Rp 0</span></div>
+            <button class="btn-beli" onclick="proceedCheckout()" style="margin-top:15px">Checkout Sekarang <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="checkoutModal" onclick="closeModalOnBackdrop(event,'checkoutModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-credit-card"></i> Checkout</h3>
+            <div class="close" onclick="closeCheckout()"><i class="fas fa-times"></i></div>
+        </div>
+        <div style="padding:20px">
+            <div class="form-group">
+                <label>Nama Lengkap *</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp *</label>
+                <input type="tel" id="hp" placeholder="08xxxxxxxxxx" maxlength="13" onkeyup="validatePhone(this)">
+                <small id="phoneError" style="color:var(--danger);display:none">Nomor tidak valid</small>
+            </div>
+            <div class="form-group">
+                <label>Alamat Lengkap *</label>
+                <textarea id="alamat" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Catatan (Opsional)</label>
+                <input type="text" id="catatan" placeholder="Warna, ukuran, dll">
+            </div>
+            <button class="btn-beli" onclick="generateInvoice()" style="width:100%;margin-top:10px"><i class="fas fa-file-invoice"></i> Buat Invoice</button>
+        </div>
+        <div id="invoiceResult"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Berhasil!</span></div>
+
+<div class="nav">
+    <div class="nav-item active" onclick="goHome()"><i class="fas fa-home"></i><span>Beranda</span></div>
+    <div class="nav-item" onclick="showKategori()"><i class="fas fa-th-large"></i><span>Kategori</span></div>
+    <div class="nav-item" onclick="openCart()"><i class="fas fa-shopping-cart"></i><span>Keranjang</span></div>
+    <div class="nav-item" onclick="toggleDark()"><i class="fas fa-moon" id="darkIcon"></i><span>Mode</span></div>
+</div>
+
+<script>
+// DATABASE PRODUK LENGKAP - 150+ PRODUK
+const produkDatabase=[
+    // ==================== PRODUK DIGITAL (20 produk) ====================
+    {id:1,nama:"Pulsa Telkomsel 10K",harga:10500,kat:"produkDigital",sub:"Pulsa",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:5200,deskripsi:"Pulsa Telkomsel 10.000. Proses otomatis 24 jam instan masuk."},
+    {id:2,nama:"Pulsa Telkomsel 50K",harga:49500,kat:"produkDigital",sub:"Pulsa",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:8900,deskripsi:"Pulsa Telkomsel 50.000. Diskon 5% hanya hari ini."},
+    {id:3,nama:"Pulsa XL 100K",harga:95000,kat:"produkDigital",sub:"Pulsa",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop",discount:5,rating:4.8,terjual:3400,deskripsi:"Pulsa XL Axiata 100.000. Bonus kuota 1GB."},
+    {id:4,nama:"Steam Wallet 50K",harga:55000,kat:"produkDigital",sub:"Voucher Game",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:1200,deskripsi:"Voucher Steam Wallet IDR 50.000. Instant delivery via email."},
+    {id:5,nama:"Steam Wallet 100K",harga:105000,kat:"produkDigital",sub:"Voucher Game",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:2100,deskripsi:"Voucher Steam Wallet IDR 100.000. Diskon spesial gamer."},
+    {id:6,nama:"Google Play 100K",harga:100000,kat:"produkDigital",sub:"Voucher Game",img:"https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:3400,deskripsi:"Voucher Google Play Gift Card IDR 100.000."},
+    {id:7,nama:"Netflix Premium 1Bln",harga:45000,kat:"produkDigital",sub:"Streaming",img:"https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&h=300&fit=crop",discount:25,rating:4.7,terjual:5600,deskripsi:"Akun Netflix Premium sharing 1 bulan. Full garansi 30 hari."},
+    {id:8,nama:"Spotify Premium 3Bln",harga:35000,kat:"produkDigital",sub:"Streaming",img:"https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=300&h=300&fit=crop",discount:30,rating:4.8,terjual:3200,deskripsi:"Spotify Premium 3 bulan. No iklan, unlimited skip."},
+    {id:9,nama:"YouTube Premium 1Bln",harga:25000,kat:"produkDigital",sub:"Streaming",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:1800,deskripsi:"YouTube Premium 1 bulan. No ads + YouTube Music."},
+    {id:10,nama:"Microsoft Office 365",harga:150000,kat:"produkDigital",sub:"Software",img:"https://images.unsplash.com/photo-1633419461186-7d40a38105ec?w=300&h=300&fit=crop",discount:50,rating:4.9,terjual:890,deskripsi:"Office 365 Lifetime. Word, Excel, PowerPoint full version."},
+    {id:11,nama:"Adobe Photoshop CC",harga:200000,kat:"produkDigital",sub:"Software",img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=300&h=300&fit=crop",discount:40,rating:4.8,terjual:650,deskripsi:"Adobe Creative Cloud Full Suite. Photoshop, Illustrator, Premiere."},
+    {id:12,nama:"Windows 11 Pro License",harga:175000,kat:"produkDigital",sub:"Software",img:"https://images.unsplash.com/photo-1624571409108-e9a41746af53?w=300&h=300&fit=crop",discount:30,rating:4.9,terjual:1200,deskripsi:"License Windows 11 Pro Original. Lifetime activation."},
+    {id:13,nama:"E-Book Python Mastery",harga:85000,kat:"produkDigital",sub:"E-book",img:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:450,deskripsi:"Panduan lengkap Python programming dari dasar sampai expert."},
+    {id:14,nama:"E-Book Digital Marketing",harga:125000,kat:"produkDigital",sub:"E-book",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=300&h=300&fit=crop",discount:20,rating:4.6,terjual:320,deskripsi:"Strategi marketing digital 2024. SEO, SEM, Social Media."},
+    {id:15,nama:"Domain .COM 1 Tahun",harga:135000,kat:"produkDigital",sub:"Domain",img:"https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=300&h=300&fit=crop",discount:10,rating:4.8,terjual:780,deskripsi:"Domain .COM murah 1 tahun. Free privacy protection."},
+    {id:16,nama:"Hosting Unlimited 1Th",harga:350000,kat:"produkDigital",sub:"Domain",img:"https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=300&h=300&fit=crop",discount:50,rating:4.7,terjual:230,deskripsi:"Hosting unlimited bandwidth & storage. Free SSL."},
+    {id:17,nama:"Canva Pro 1 Tahun",harga:75000,kat:"produkDigital",sub:"Software",img:"https://images.unsplash.com/photo-1626785774625-0b1c2c4eab67?w=300&h=300&fit=crop",discount:60,rating:4.9,terjual:4500,deskripsi:"Canva Pro 1 tahun. Unlimited template premium."},
+    {id:18,nama:"Mobile Legends 140DM",harga:35000,kat:"produkDigital",sub:"Voucher Game",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:6700,deskripsi:"Diamond Mobile Legends 140. Instant top up."},
+    {id:19,nama:"PUBG UC 600",harga:125000,kat:"produkDigital",sub:"Voucher Game",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=300&fit=crop",discount:10,rating:4.7,terjual:1200,deskripsi:"Unknown Cash PUBG Mobile 600 UC."},
+    {id:20,nama:"ChatGPT Plus 1Bln",harga:300000,kat:"produkDigital",sub:"Software",img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:340,deskripsi:"Akun ChatGPT Plus 1 bulan. GPT-4 access."},
+
+    // ==================== ELEKTRONIK (25 produk) ====================
+    {id:21,nama:"iPhone 15 Pro Max 256GB",harga:18500000,kat:"elektronik",sub:"HP",img:"https://images.unsplash.com/photo-1696446701796-da61225697cc?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:156,deskripsi:"iPhone 15 Pro Max 256GB. Garansi resmi iBox Indonesia 1 tahun."},
+    {id:22,nama:"iPhone 14 128GB",harga:11500000,kat:"elektronik",sub:"HP",img:"https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=300&h=300&fit=crop",discount:8,rating:4.8,terjual:234,deskripsi:"iPhone 14 128GB. Kondisi baru segel."},
+    {id:23,nama:"Samsung S24 Ultra",harga:16500000,kat:"elektronik",sub:"HP",img:"https://images.unsplash.com/photo-1610945265078-3858a0828671?w=300&h=300&fit=crop",discount:7,rating:4.8,terjual:89,deskripsi:"Samsung Galaxy S24 Ultra 256GB. S Pen included."},
+    {id:24,nama:"Xiaomi 14 Ultra",harga:14500000,kat:"elektronik",sub:"HP",img:"https://images.unsplash.com/photo-1598327105666-5b89351aff23?w=300&h=300&fit=crop",discount:10,rating:4.7,terjual:134,deskripsi:"Xiaomi 14 Ultra 512GB. Leica camera system."},
+    {id:25,nama:"Oppo Find X7 Pro",harga:13500000,kat:"elektronik",sub:"HP",img:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=300&fit=crop",discount:12,rating:4.6,terjual:67,deskripsi:"Oppo Find X7 Pro. 100W fast charging."},
+    {id:26,nama:"MacBook Air M3 2024",harga:16500000,kat:"elektronik",sub:"Laptop",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:78,deskripsi:"MacBook Air M3 13-inch 256GB. Garansi resmi Apple."},
+    {id:27,nama:"MacBook Pro M3 Pro",harga:28500000,kat:"elektronik",sub:"Laptop",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:45,deskripsi:"MacBook Pro 14-inch M3 Pro 512GB."},
+    {id:28,nama:"ASUS ROG Zephyrus G14",harga:22500000,kat:"elektronik",sub:"Laptop",img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:34,deskripsi:"Laptop gaming AMD Ryzen 9 RTX 4060."},
+    {id:29,nama:"Lenovo ThinkPad X1",harga:18500000,kat:"elektronik",sub:"Laptop",img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300&h=300&fit=crop",discount:8,rating:4.7,terjual:56,deskripsi:"Lenovo ThinkPad X1 Carbon Gen 11."},
+    {id:30,nama:"Sony WH-1000XM5",harga:4200000,kat:"elektronik",sub:"Audio",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop",discount:15,rating:4.9,terjual:445,deskripsi:"Headphone wireless noise cancelling terbaik. 30 jam battery."},
+    {id:31,nama:"AirPods Pro 2",harga:3200000,kat:"elektronik",sub:"Audio",img:"https://images.unsplash.com/photo-1603351154351-5cfb3d04ef32?w=300&h=300&fit=crop",discount:10,rating:4.8,terjual:890,deskripsi:"AirPods Pro 2nd gen dengan MagSafe charging."},
+    {id:32,nama:"JBL Flip 6",harga:1800000,kat:"elektronik",sub:"Audio",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:1200,deskripsi:"Speaker portable waterproof. Bass powerful."},
+    {id:33,nama:"Canon EOS R50 Kit",harga:9500000,kat:"elektronik",sub:"Kamera",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&h=300&fit=crop",discount:5,rating:4.8,terjual:67,deskripsi:"Mirrorless Canon EOS R50 kit 18-45mm. 4K video."},
+    {id:34,nama:"Sony A7IV Body",harga:28500000,kat:"elektronik",sub:"Kamera",img:"https://images.unsplash.com/photo-1519183071298-a2962feb14f4?w=300&h=300&fit=crop",discount:8,rating:4.9,terjual:23,deskripsi:"Sony Alpha 7 IV full frame mirrorless."},
+    {id:35,nama:"GoPro Hero 12",harga:6500000,kat:"elektronik",sub:"Kamera",img:"https://images.unsplash.com/photo-1564466021188-1e1f4e5e6f8e?w=300&h=300&fit=crop",discount:12,rating:4.7,terjual:156,deskripsi:"Action cam 5.3K60 video. Waterproof 10m."},
+    {id:36,nama:"iPad Pro 12.9 M2",harga:14500000,kat:"elektronik",sub:"Tablet",img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:89,deskripsi:"iPad Pro 12.9-inch M2 chip 256GB."},
+    {id:37,nama:"Samsung Tab S9 Ultra",harga:13500000,kat:"elektronik",sub:"Tablet",img:"https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=300&h=300&fit=crop",discount:10,rating:4.7,terjual:45,deskripsi:"Tablet Android terbaik 14.6-inch AMOLED."},
+    {id:38,nama:"Apple Watch Ultra 2",harga:12500000,kat:"elektronik",sub:"Wearable",img:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:34,deskripsi:"Smartwatch premium untuk outdoor adventure."},
+    {id:39,nama:"Samsung Watch 6 Classic",harga:4500000,kat:"elektronik",sub:"Wearable",img:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=300&h=300&fit=crop",discount:15,rating:4.6,terjual:123,deskripsi:"Smartwatch dengan rotating bezel."},
+    {id:40,nama:"PlayStation 5 Slim",harga:7500000,kat:"elektronik",sub:"Gaming",img:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:234,deskripsi:"PS5 Slim 1TB. Garansi resmi Sony Indonesia."},
+    {id:41,nama:"Nintendo Switch OLED",harga:4200000,kat:"elektronik",sub:"Gaming",img:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&h=300&fit=crop",discount:5,rating:4.8,terjual:567,deskripsi:"Nintendo Switch model OLED terbaru."},
+    {id:42,nama:"Xbox Series X",harga:6800000,kat:"elektronik",sub:"Gaming",img:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=300&h=300&fit=crop",discount:8,rating:4.7,terjual:89,deskripsi:"Xbox Series X 1TB SSD. 4K gaming."},
+    {id:43,nama:"Dyson V15 Detect",harga:12500000,kat:"elektronik",sub:"Rumah Tangga",img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?w=300&h=300&fit=crop",discount:20,rating:4.9,terjual:45,deskripsi:"Vacuum cleaner laser detect technology."},
+    {id:44,nama:"Robot Vacuum Roborock",harga:7500000,kat:"elektronik",sub:"Rumah Tangga",img:"https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?w=300&h=300&fit=crop",discount:15,rating:4.7,terjual:78,deskripsi:"Robot vacuum dengan mop function."},
+    {id:45,nama:"LG OLED C3 55-inch",harga:16500000,kat:"elektronik",sub:"TV",img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&h=300&fit=crop",discount:10,rating:4.9,terjual:23,deskripsi:"TV OLED 4K 120Hz. Perfect black level."},
+
+    // ==================== FASHION (20 produk) ====================
+    {id:46,nama:"Nike Air Jordan 1 High",harga:3200000,kat:"fashion",sub:"Sepatu",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop",discount:15,rating:4.9,terjual:234,deskripsi:"Nike Air Jordan 1 High OG. Original 100% authentic."},
+    {id:47,nama:"Adidas Yeezy Boost 350",harga:4500000,kat:"fashion",sub:"Sepatu",img:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:156,deskripsi:"Adidas Yeezy Boost 350 V2. Comfort terbaik."},
+    {id:48,nama:"New Balance 550",harga:1800000,kat:"fashion",sub:"Sepatu",img:"https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:445,deskripsi:"New Balance 550 White/Grey. Retro style."},
+    {id:49,nama:"Converse Chuck 70",harga:950000,kat:"fashion",sub:"Sepatu",img:"https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=300&h=300&fit=crop",discount:25,rating:4.6,terjual:890,deskripsi:"Converse Chuck Taylor 70s High. Classic."},
+    {id:50,nama:"Vans Old Skool",harga:750000,kat:"fashion",sub:"Sepatu",img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:1200,deskripsi:"Vans Old Skool Black/White. Skate shoes."},
+    {id:51,nama:"Tas Leather Fossil",harga:1850000,kat:"fashion",sub:"Tas",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=300&fit=crop",discount:30,rating:4.8,terjual:234,deskripsi:"Tas kulit asli Fossil. Premium quality."},
+    {id:52,nama:"Tote Bag Coach",harga:2850000,kat:"fashion",sub:"Tas",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:89,deskripsi:"Coach City Tote Signature. Authentic."},
+    {id:53,nama:"Backpack Herschel",harga:850000,kat:"fashion",sub:"Tas",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:567,deskripsi:"Herschel Little America Backpack."},
+    {id:54,nama:"Kaos Supreme Box Logo",harga:1250000,kat:"fashion",sub:"Pria",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:340,deskripsi:"Supreme Box Logo Tee. Limited edition."},
+    {id:55,nama:"Hoodie Stussy Basic",harga:1450000,kat:"fashion",sub:"Pria",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=300&fit=crop",discount:15,rating:4.7,terjual:234,deskripsi:"Stussy Basic Hoodie. Streetwear classic."},
+    {id:56,nama:"Jaket Bomber Alpha",harga:950000,kat:"fashion",sub:"Pria",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&h=300&fit=crop",discount:25,rating:4.6,terjual:445,deskripsi:"Jaket bomber pilot MA-1. Water resistant."},
+    {id:57,nama:"Dress Zara Floral",harga:650000,kat:"fashion",sub:"Wanita",img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300&h=300&fit=crop",discount:30,rating:4.7,terjual:567,deskripsi:"Midi dress floral print. Elegant & comfortable."},
+    {id:58,nama:"Blazer H&M Premium",harga:750000,kat:"fashion",sub:"Wanita",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&h=300&fit=crop",discount:20,rating:4.5,terjual:234,deskripsi:"Blazer wanita slim fit. Cocok untuk kerja."},
+    {id:59,nama:"Celana Jeans Levi's 501",harga:850000,kat:"fashion",sub:"Pria",img:"https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:890,deskripsi:"Levi's 501 Original Fit. Denim premium USA."},
+    {id:60,nama:"Kemeja Uniqlo Oxford",harga:450000,kat:"fashion",sub:"Pria",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300&h=300&fit=crop",discount:10,rating:4.6,terjual:1200,deskripsi:"Kemeja oxford classic fit. 100% cotton."},
+    {id:61,nama:"Rok Mini H&M",harga:350000,kat:"fashion",sub:"Wanita",img:"https://images.unsplash.com/photo-1583496661160-fb5886a0uj7f?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:678,deskripsi:"Rok mini A-line. Stretch fabric nyaman."},
+    {id:62,nama:"Sweater Uniqlo",harga:550000,kat:"fashion",sub:"Wanita",img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:445,deskripsi:"Sweater cashmere blend. Lembut & hangat."},
+    {id:63,nama:"Topi New Era 59FIFTY",harga:450000,kat:"fashion",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:340,deskripsi:"Topi fitted MLB authentic. Bordir premium."},
+    {id:64,nama:"Kacam Ray-Ban Aviator",harga:1850000,kat:"fashion",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop",discount:25,rating:4.9,terjual:123,deskripsi:"Ray-Ban Aviator Classic. UV protection."},
+    {id:65,nama:"Jam Tangan Casio G-Shock",harga:1250000,kat:"fashion",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:567,deskripsi:"Casio G-Shock GA-2100. Shock resistant."},
+
+    // ==================== KENDARAAN (15 produk) ====================
+    {id:66,nama:"Honda Vario 160 CBS",harga:28500000,kat:"kendaraan",sub:"Motor",img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:45,deskripsi:"Honda Vario 160 CBS ISS. Promo DP ringan."},
+    {id:67,nama:"Yamaha NMAX 2024",harga:33500000,kat:"kendaraan",sub:"Motor",img:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:67,deskripsi:"Yamaha NMAX 155 VVA Connected. ABS."},
+    {id:68,nama:"Vespa Primavera 150",harga:48500000,kat:"kendaraan",sub:"Motor",img:"https://images.unsplash.com/photo-1521119989659-a83eee488058?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:23,deskripsi:"Vespa Primavera S 150 i-Get. Classic style."},
+    {id:69,nama:"Kawasaki ZX-25R",harga:96000000,kat:"kendaraan",sub:"Motor",img:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:12,deskripsi:"Kawasaki Ninja ZX-25R 4 silinder. 250cc."},
+    {id:70,nama:"Toyota Avanza 2024",harga:245000000,kat:"kendaraan",sub:"Mobil",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:34,deskripsi:"Toyota Avanza 1.5 G CVT. Family car terbaik."},
+    {id:71,nama:"Honda Brio RS",harga:255000000,kat:"kendaraan",sub:"Mobil",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:56,deskripsi:"Honda Brio RS Urbanite Edition. Sporty."},
+    {id:72,nama:"Mitsubishi Xpander",harga:275000000,kat:"kendaraan",sub:"Mobil",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:45,deskripsi:"Mitsubishi Xpander Ultimate. 7 seater."},
+    {id:73,nama:"Wuling Air EV",harga:280000000,kat:"kendaraan",sub:"Mobil",img:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:78,deskripsi:"Mobil listrik Wuling Air EV Long Range."},
+    {id:74,nama:"Skuter Listrik NIU",harga:18500000,kat:"kendaraan",sub:"Skuter",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&h=300&fit=crop",discount:10,rating:4.7,terjual:89,deskripsi:"Skuter listrik NIU NQi GT. Range 100km."},
+    {id:75,nama:"Sepeda Polygon Xtrada",harga:6500000,kat:"kendaraan",sub:"Sepeda",img:"https://images.unsplash.com/photo-1485965120184-e224f723d621?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:123,deskripsi:"Sepeda MTB Polygon Xtrada 5. 27.5 inch."},
+    {id:76,nama:"Helm AGV K1",harga:2800000,kat:"kendaraan",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1558618047-f4b5118ad092?w=300&h=300&fit=crop",discount:20,rating:4.9,terjual:234,deskripsi:"Helm full face AGV K1. SNI & DOT certified."},
+    {id:77,nama:"Knalpot Yoshimura",harga:4500000,kat:"kendaraan",sub:"Suku Cadang",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:56,deskripsi:"Knalpot racing Yoshimura R-77. Carbon."},
+    {id:78,nama:"Velg Rays TE37",harga:8500000,kat:"kendaraan",sub:"Suku Cadang",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&h=300&fit=crop",discount:10,rating:4.8,terjual:34,deskripsi:"Velg forged Rays TE37. Ring 17."},
+    {id:79,nama:"Ban Michelin Pilot",harga:2500000,kat:"kendaraan",sub:"Suku Cadang",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&h=300&fit=crop",discount:15,rating:4.9,terjual:89,deskripsi:"Ban Michelin Pilot Sport 4. 225/45 R17."},
+    {id:80,nama:"Alarm Mobil Scorpio",harga:850000,kat:"kendaraan",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:445,deskripsi:"Alarm mobil 2 way dengan remote starter."},
+
+    // ==================== PERHIASAN (15 produk) ====================
+    {id:81,nama:"Cincin Emas 24K 5gr",harga:3800000,kat:"perhiasan",sub:"Emas",img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:89,deskripsi:"Cincin emas murni 24 karat 5 gram. Sertifikat."},
+    {id:82,nama:"Cincin Emas 22K 3gr",harga:2100000,kat:"perhiasan",sub:"Emas",img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:156,deskripsi:"Cincin emas 22k model klasik. 3 gram."},
+    {id:83,nama:"Kalung Emas 10gr",harga:7500000,kat:"perhiasan",sub:"Emas",img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:45,deskripsi:"Kalung emas 24k rantai italy. 10 gram."},
+    {id:84,nama:"Anting Berlian 0.5ct",harga:12500000,kat:"perhiasan",sub:"Berlian",img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=300&fit=crop",discount:10,rating:4.9,terjual:23,deskripsi:"Anting berlian natural 0.5 carat. VS1 clarity."},
+    {id:85,nama:"Cincin Berlian Solitaire",harga:18500000,kat:"perhiasan",sub:"Berlian",img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&h=300&fit=crop",discount:0,rating:5.0,terjual:12,deskripsi:"Cincin berlian 1 carat. Certificate GIA."},
+    {id:86,nama:"Gelang Perak 925",harga:450000,kat:"perhiasan",sub:"Perak",img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:234,deskripsi:"Gelang perak sterling 925. Oxidized finish."},
+    {id:87,nama:"Kalung Perak Pearl",harga:650000,kat:"perhiasan",sub:"Perak",img:"https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:89,deskripsi:"Kalung perak dengan mutiara air tawar."},
+    {id:88,nama:"Jam Rolex Submariner",harga:185000000,kat:"perhiasan",sub:"Jam Tangan",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:0,rating:5.0,terjual:5,deskripsi:"Rolex Submariner Date 126610LN. Original."},
+    {id:89,nama:"Jam Omega Seamaster",harga:85000000,kat:"perhiasan",sub:"Jam Tangan",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:12,deskripsi:"Omega Seamaster Diver 300M. Co-axial."},
+    {id:90,nama:"Jam Seiko Presage",harga:6500000,kat:"perhiasan",sub:"Jam Tangan",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:10,rating:4.8,terjual:45,deskripsi:"Seiko Presage Cocktail Time. Automatic."},
+    {id:91,nama:"Jam Casio Edifice",harga:2500000,kat:"perhiasan",sub:"Jam Tangan",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:15,rating:4.7,terjual:123,deskripsi:"Casio Edifice EQB-1100. Solar & Bluetooth."},
+    {id:92,nama:"Jam Daniel Wellington",harga:1850000,kat:"perhiasan",sub:"Jam Tangan",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=300&h=300&fit=crop",discount:25,rating:4.6,terjual:234,deskripsi:"DW Classic Petite 32mm. Mesh strap."},
+    {id:93,nama:"Gelang Tangan Emas",harga:5500000,kat:"perhiasan",sub:"Emas",img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:34,deskripsi:"Gelang tangan emas 22k. Model rantai."},
+    {id:94,nama:"Liontin Berlian",harga:4500000,kat:"perhiasan",sub:"Berlian",img:"https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:56,deskripsi:"Liontin berlian 0.3 carat. White gold."},
+    {id:95,nama:"Cincin Couple Titanium",harga:350000,kat:"perhiasan",sub:"Aksesoris",img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:445,deskripsi:"Cincin couple titanium anti karat. Free ukir."},
+
+    // ==================== SEMBAKO (15 produk) ====================
+    {id:96,nama:"Beras Premium 5kg",harga:75000,kat:"sembako",sub:"Beras",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=300&fit=crop",discount:10,rating:4.7,terjual:3400,deskripsi:"Beras premium quality 5kg. Pulen & wangi."},
+    {id:97,nama:"Beras Organik 2kg",harga:45000,kat:"sembako",sub:"Beras",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:890,deskripsi:"Beras organik petani lokal. Bebas pestisida."},
+    {id:98,nama:"Minyak Goreng Bimoli 2L",harga:35000,kat:"sembako",sub:"Minyak",img:"https://images.unsplash.com/photo-1474979266404-7caddbed64a5?w=300&h=300&fit=crop",discount:5,rating:4.6,terjual:5600,deskripsi:"Minyak goreng sawit 2 liter. Fortifikasi vitamin."},
+    {id:99,nama:"Minyak Zaitun Extra Virgin",harga:125000,kat:"sembako",sub:"Minyak",img:"https://images.unsplash.com/photo-1474979266404-7caddbed64a5?w=300&h=300&fit=crop",discount:15,rating:4.9,terjual:234,deskripsi:"Olive oil extra virgin import. 500ml."},
+    {id:100,nama:"Gula Pasir Gulaku 1kg",harga:15000,kat:"sembako",sub:"Gula",img:"https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:8900,deskripsi:"Gula pasir premium kualitas terbaik."},
+    {id:101,nama:"Gula Merah Organik 500gr",harga:25000,kat:"sembako",sub:"Gula",img:"https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:567,deskripsi:"Gula merah asli kelapa. Tanpa pengawet."},
+    {id:102,nama:"Indomie Goreng 1 Dus",harga:95000,kat:"sembako",sub:"Mie",img:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300&h=300&fit=crop",discount:5,rating:4.9,terjual:4500,deskripsi:"Indomie goreng 1 dus isi 40 pcs."},
+    {id:103,nama:"Samyang Spicy 5pcs",harga:75000,kat:"sembako",sub:"Mie",img:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:1234,deskripsi:"Samyang hot chicken flavor. Level 5 spicy."},
+    {id:104,nama:"Chitato BBQ 120gr",harga:12500,kat:"sembako",sub:"Snack",img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:3400,deskripsi:"Keripik kentang rasa BBQ. Crispy."},
+    {id:105,nama:"Oreo Chocolate 137gr",harga:9500,kat:"sembako",sub:"Snack",img:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:5600,deskripsi:"Biskuit Oreo coklat. Family pack."},
+    {id:106,nama:"Kopi Kapal Api 165gr",harga:18500,kat:"sembako",sub:"Minuman",img:"https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:8900,deskripsi:"Kopi bubuk khas Indonesia. Aroma kuat."},
+    {id:107,nama:"Greenfields Full Cream 1L",harga:18000,kat:"sembako",sub:"Minuman",img:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:3400,deskripsi:"Susu UHT full cream. Fresh dari peternakan."},
+    {id:108,nama:"Tepung Terigu Segitiga 1kg",harga:12000,kat:"sembako",sub:"Bahan",img:"https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:2300,deskripsi:"Tepung terigu protein sedang. Multiguna."},
+    {id:109,nama:"Saori Saus Tiram 140ml",harga:8500,kat:"sembako",sub:"Bahan",img:"https://images.unsplash.com/photo-1474979266404-7caddbed64a5?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:4500,deskripsi:"Saus tiram premium. No MSG."},
+    {id:110,nama:"Bango Kecap Manis 275ml",harga:18500,kat:"sembako",sub:"Bahan",img:"https://images.unsplash.com/photo-1474979266404-7caddbed64a5?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:6700,deskripsi:"Kecap manis Bango. Legit & kental."},
+
+    // ==================== INVESTASI (10 produk) ====================
+    {id:111,nama:"Emas Antam 1gr",harga:980000,kat:"investasi",sub:"Emas Digital",img:"https://images.unsplash.com/photo-1610375461246-83df859d849d?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:1200,deskripsi:"Logam mulia Antam 1 gram. Sertifikat resmi."},
+    {id:112,nama:"Emas Antam 5gr",harga:4800000,kat:"investasi",sub:"Emas Digital",img:"https://images.unsplash.com/photo-1610375461246-83df859d849d?w=300&h=300&fit=crop",discount:0,rating:5.0,terjual:567,deskripsi:"Logam mulia Antam 5 gram. Sertifikat resmi."},
+    {id:113,nama:"Emas Antam 10gr",harga:9500000,kat:"investasi",sub:"Emas Digital",img:"https://images.unsplash.com/photo-1610375461246-83df859d849d?w=300&h=300&fit=crop",discount:0,rating:5.0,terjual:234,deskripsi:"Logam mulia Antam 10 gram. Sertifikat resmi."},
+    {id:114,nama:"Reksadana Pasar Uang",harga:100000,kat:"investasi",sub:"Reksa Dana",img:"https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:890,deskripsi:"RDPU return stabil 5-7% per tahun."},
+    {id:115,nama:"Reksadana Saham IDX30",harga:100000,kat:"investasi",sub:"Reksa Dana",img:"https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:445,deskripsi:"Reksadana indeks saham blue chip."},
+    {id:116,nama:"SBN Ritel ST007",harga:1000000,kat:"investasi",sub:"Obligasi",img:"https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:123,deskripsi:"Surat Berharga Negara. Kupon 6.4%."},
+    {id:117,nama:"Bitcoin 0.001 BTC",harga:650000,kat:"investasi",sub:"Cryptocurrency",img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:234,deskripsi:"Bitcoin digital asset. Secure wallet."},
+    {id:118,nama:"Ethereum 0.01 ETH",harga:450000,kat:"investasi",sub:"Cryptocurrency",img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:156,deskripsi:"Ethereum cryptocurrency. Smart contract."},
+    {id:119,nama:"Tanah Kavling 100m2",harga:150000000,kat:"investasi",sub:"Property",img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:23,deskripsi:"Tanah kavling siap bangun. SHM."},
+    {id:120,nama:"Apartemen Studio",harga:350000000,kat:"investasi",sub:"Property",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:12,deskripsi:"Apartemen studio di pusat kota. PPJB."},
+
+    // ==================== PINJAMAN (10 produk) ====================
+    {id:121,nama:"KTA Cepat 5 Juta",harga:5000000,kat:"pinjaman",sub:"KTA",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.3,terjual:234,deskripsi:"Pinjaman tanpa agunan 5 juta. Bunga 0.8% flat."},
+    {id:122,nama:"KTA Cepat 10 Juta",harga:10000000,kat:"pinjaman",sub:"KTA",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.2,terjual:156,deskripsi:"Pinjaman tanpa agunan 10 juta. Tenor 12-24 bulan."},
+    {id:123,nama:"KTA Cepat 25 Juta",harga:25000000,kat:"pinjaman",sub:"KTA",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.1,terjual:89,deskripsi:"Pinjaman tanpa agunan 25 juta. Proses 1 hari."},
+    {id:124,nama:"Kredit HP 0%",harga:5000000,kat:"pinjaman",sub:"Kredit Barang",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:445,deskripsi:"Kredit HP bunga 0%. DP ringan."},
+    {id:125,nama:"Kredit Laptop",harga:10000000,kat:"pinjaman",sub:"Kredit Barang",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.4,terjual:234,deskripsi:"Kredit laptop proses cepat. Cicilan ringan."},
+    {id:126,nama:"Kredit Motor Honda",harga:25000000,kat:"pinjaman",sub:"Kredit Kendaraan",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:123,deskripsi:"Kredit motor Honda. DP 10% bunga rendah."},
+    {id:127,nama:"Kredit Mobil Baru",harga:200000000,kat:"pinjaman",sub:"Kredit Kendaraan",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.5,terjual:45,deskripsi:"Kredit mobil bunga 2.5% flat. All brand."},
+    {id:128,nama:"KPR Rumah First",harga:500000000,kat:"pinjaman",sub:"Kredit Rumah",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:23,deskripsi:"KPR subsidi bunga 5% fixed 5 tahun."},
+    {id:129,nama:"Paylater Limit 2jt",harga:2000000,kat:"pinjaman",sub:"Paylater",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.4,terjual:890,deskripsi:"Paylater limit 2 juta. Bunga 0% 30 hari."},
+    {id:130,nama:"Paylater Limit 5jt",harga:5000000,kat:"pinjaman",sub:"Paylater",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=300&h=300&fit=crop",discount:0,rating:4.3,terjual:567,deskripsi:"Paylater limit 5 juta. Cashback 10%."},
+
+    // ==================== KESEHATAN & KECANTIKAN (20 produk) ====================
+    {id:131,nama:"Skincare Set Somethinc",harga:285000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop",discount:35,rating:4.8,terjual:890,deskripsi:"Paket skincare lengkap 5 step. Untuk all skin type."},
+    {id:132,nama:"Serum Vitamin C Dear Me",harga:125000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:1200,deskripsi:"Vitamin C serum 15%. Brightening formula."},
+    {id:133,nama:"Moisturizer CeraVe",harga:185000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop",discount:15,rating:4.9,terjual:2300,deskripsi:"Moisturizing cream with ceramide. 340gr."},
+    {id:134,nama:"Sunscreen Skin Aqua",harga:85000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:3400,deskripsi:"UV super moisture gel SPF 50+ PA++++."},
+    {id:135,nama:"Lipstick MAC Ruby Woo",harga:285000,kat:"kecantikan",sub:"Makeup",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&h=300&fit=crop",discount:10,rating:4.9,terjual:567,deskripsi:"MAC retro matte lipstick. Iconic red."},
+    {id:136,nama:"Foundation Maybelline",harga:185000,kat:"kecantikan",sub:"Makeup",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:890,deskripsi:"Fit Me foundation matte+poreless. 30 shade."},
+    {id:137,nama:"Eyeshadow Palette Naked",harga:650000,kat:"kecantikan",sub:"Makeup",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&h=300&fit=crop",discount:25,rating:4.8,terjual:234,deskripsi:"Urban Decay Naked eyeshadow palette."},
+    {id:138,nama:"Vitamin C 1000mg",harga:125000,kat:"kecantikan",sub:"Vitamin",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",discount:0,rating:4.9,terjual:2300,deskripsi:"Vitamin C 1000mg isi 100 tablet. Immune booster."},
+    {id:139,nama:"Multivitamin Centrum",harga:285000,kat:"kecantikan",sub:"Vitamin",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",discount:15,rating:4.8,terjual:890,deskripsi:"Complete multivitamin 30 tablet. Complete from A to Zinc."},
+    {id:140,nama:"Omega 3 Fish Oil",harga:185000,kat:"kecantikan",sub:"Vitamin",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",discount:20,rating:4.7,terjual:567,deskripsi:"Omega 3 EPA DHA 1000mg. Heart health."},
+    {id:141,nama:"Shampoo Head & Shoulders",harga:45000,kat:"kecantikan",sub:"Perawatan Tubuh",img:"https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:4500,deskripsi:"Anti dandruff shampoo. Smooth & silky."},
+    {id:142,nama:"Body Lotion Nivea",harga:35000,kat:"kecantikan",sub:"Perawatan Tubuh",img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:3400,deskripsi:"Nivea body lotion extra whitening. 400ml."},
+    {id:143,nama:"Parfum Dior Sauvage",harga:1450000,kat:"kecantikan",sub:"Parfum",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&h=300&fit=crop",discount:10,rating:4.9,terjual:123,deskripsi:"Dior Sauvage EDT 100ml. Fresh & spicy."},
+    {id:144,nama:"Parfum Chanel No.5",harga:1850000,kat:"kecantikan",sub:"Parfum",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&h=300&fit=crop",discount:0,rating:5.0,terjual:67,deskripsi:"Chanel No.5 EDP 100ml. Classic floral."},
+    {id:145,nama:"Masker Wajah Sheet",harga:15000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:5600,deskripsi:"Sheet mask hydrating. Korean beauty."},
+    {id:146,nama:"Sabun Cetaphil",harga:95000,kat:"kecantikan",sub:"Perawatan Tubuh",img:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&h=300&fit=crop",discount:0,rating:4.8,terjual:2300,deskripsi:"Gentle skin cleanser. Sensitive skin."},
+    {id:147,nama:"Hand Sanitizer Lifebuoy",harga:25000,kat:"kecantikan",sub:"Perawatan Tubuh",img:"https://images.unsplash.com/photo-1584483766114-2cea6facdf57?w=300&h=300&fit=crop",discount:0,rating:4.7,terjual:8900,deskripsi:"Hand sanitizer gel 500ml. Kill 99.9% germs."},
+    {id:148,nama:"Sunblock Wardah",harga:65000,kat:"kecantikan",sub:"Skincare",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop",discount:0,rating:4.6,terjual:3400,deskripsi:"UV Shield sunscreen gel SPF 50."},
+    {id:149,nama:"Maskara Maybelline",harga:125000,kat:"kecantikan",sub:"Makeup",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&h=300&fit=crop",discount:15,rating:4.7,terjual:1200,deskripsi:"Lash Sensational mascara. Waterproof."},
+    {id:150,nama:"Bedak Tabur Laura Mercier",harga:485000,kat:"kecantikan",sub:"Makeup",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&h=300&fit=crop",discount:20,rating:4.9,terjual:234,deskripsi:"Translucent loose setting powder. Flawless finish."}
+];
+
+const subKategoriData={
+    produkDigital:{deskripsi:"Produk digital instant delivery 24/7",icon:"fa-laptop-code",produk:["Pulsa","Voucher Game","Software","E-book","Streaming","Domain"]},
+    elektronik:{deskripsi:"Gadget & elektronik bergaransi resmi",icon:"fa-mobile-alt",produk:["HP","Laptop","Kamera","Audio","Tablet","Gaming","TV","Wearable"]},
+    fashion:{deskripsi:"Fashion trendy & berkualitas",icon:"fa-tshirt",produk:["Pria","Wanita","Sepatu","Tas","Aksesoris"]},
+    kendaraan:{deskripsi:"Kendaraan baru & bekas berkualitas",icon:"fa-car",produk:["Mobil","Motor","Skuter","Sepeda","Suku Cadang","Aksesoris"]},
+    perhiasan:{deskripsi:"Perhiasan emas, berlian & jam tangan",icon:"fa-gem",produk:["Emas","Berlian","Perak","Jam Tangan","Aksesoris"]},
+    sembako:{deskripsi:"Kebutuhan pokok harian",icon:"fa-shopping-basket",produk:["Beras","Minyak","Gula","Mie","Snack","Minuman","Bahan"]},
+    investasi:{deskripsi:"Investasi aman & terpercaya",icon:"fa-chart-line",produk:["Emas Digital","Reksa Dana","Obligasi","Cryptocurrency","Property"]},
+    pinjaman:{deskripsi:"Pinjaman cepat & bunga rendah",icon:"fa-hand-holding-usd",produk:["KTA","Kredit Barang","Kredit Kendaraan","Kredit Rumah","Paylater"]},
+    kecantikan:{deskripsi:"Produk kecantikan & kesehatan",icon:"fa-spa",produk:["Skincare","Makeup","Vitamin","Perawatan Tubuh","Parfum"]}
+};
+
+let cart=JSON.parse(localStorage.getItem('marketpro_cart'))||[];
+let wishlist=JSON.parse(localStorage.getItem('marketpro_wishlist'))||[];
+let currentSlide=0;
+let selectedProduk=null;
+
+document.addEventListener('DOMContentLoaded',()=>{
+    renderProduk(produkDatabase);
+    updateCartBadge();
+    initBanner();
+    checkDarkMode();
+    if(localStorage.getItem('marketpro_dark')==='true')document.body.classList.add('dark-mode');
+});
+
+function initBanner(){
+    setInterval(()=>{
+        currentSlide=(currentSlide+1)%3;
+        updateBanner();
+    },5000);
+}
+
+function goToSlide(n){
+    currentSlide=n;
+    updateBanner();
+}
+
+function updateBanner(){
+    document.querySelectorAll('.banner-slide').forEach((slide,i)=>slide.classList.toggle('active',i===currentSlide));
+    document.querySelectorAll('.dot').forEach((dot,i)=>dot.classList.toggle('active',i===currentSlide));
+}
+
+function renderProduk(list){
+    const container=document.getElementById('produkPage');
+    if(list.length===0){
+        container.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:#999"><i class="fas fa-search" style="font-size:3rem;margin-bottom:15px"></i><p>Produk tidak ditemukan</p></div>';
+        return;
+    }
+    container.innerHTML=list.map(p=>{
+        const hargaDiskon=p.discount>0?p.harga*(100-p.discount)/100:p.harga;
+        const isWishlisted=wishlist.includes(p.id);
+        return `<div class="produk animate-in">
+            <div class="produk-img-container">
+                ${p.discount>0?`<div class="discount-label">-${p.discount}%</div>`:''}
+                <button class="wishlist-btn ${isWishlisted?'active':''}" onclick="toggleWishlist(${p.id},this)"><i class="fas fa-heart"></i></button>
+                <img src="${p.img}" alt="${p.nama}" loading="lazy" onerror="this.src='https://via.placeholder.com/300?text=${encodeURIComponent(p.nama)}'">
+            </div>
+            <div class="produk-info">
+                <h4>${p.nama}</h4>
+                <div class="produk-meta">
+                    <div><span class="harga">Rp ${hargaDiskon.toLocaleString()}</span>${p.discount>0?`<span class="harga-original">Rp ${p.harga.toLocaleString()}</span>`:''}</div>
+                    <div class="rating"><i class="fas fa-star"></i><span>${p.rating}</span></div>
+                </div>
+                <div class="produk-actions">
+                    <button class="btn-detail" onclick="showDetail(${p.id})"><i class="fas fa-eye"></i> Detail</button>
+                    <button class="btn-cart" onclick="quickAdd(${p.id})"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function showSub(kat){
+    const data=subKategoriData[kat];
+    document.getElementById('subTitle').innerHTML=`<i class="fas ${data.icon}"></i> ${kat.charAt(0).toUpperCase()+kat.slice(1)}`;
+    let html=`<p style="margin-bottom:15px;color:#666">${data.deskripsi}</p>`;
+    data.produk.forEach(p=>{
+        const count=produkDatabase.filter(prod=>prod.sub===p||prod.kat===kat).length;
+        html+=`<div class="sub-item" onclick="filterBySub('${kat}','${p}')"><span>${p}</span><div style="display:flex;align-items:center;gap:10px"><small style="color:#999">${count} produk</small><i class="fas fa-chevron-right"></i></div></div>`;
+    });
+    document.getElementById('subKategori').innerHTML=html;
+    openModal('subModal');
+}
+
+function closeSub(){closeModal('subModal');}
+
+function filterBySub(kat,sub){
+    const filtered=produkDatabase.filter(p=>p.kat===kat&&(p.sub===sub||sub==='all'));
+    renderProduk(filtered);
+    closeSub();
+    document.getElementById('produkPage').scrollIntoView({behavior:'smooth'});
+    showToast(`Menampilkan produk ${sub}`,'success');
+}
+
+function showDetail(id){
+    selectedProduk=produkDatabase.find(p=>p.id===id);
+    const hargaDiskon=selectedProduk.discount>0?selectedProduk.harga*(100-selectedProduk.discount)/100:selectedProduk.harga;
+    const isWishlisted=wishlist.includes(id);
+    const html=`<img src="${selectedProduk.img}" class="detail-img" onerror="this.src='https://via.placeholder.com/500?text=${encodeURIComponent(selectedProduk.nama)}'">
+        <div class="detail-info">
+            <div class="detail-header">
+                <h2>${selectedProduk.nama}</h2>
+                <div class="detail-meta">
+                    <span><i class="fas fa-star" style="color:var(--warning)"></i> ${selectedProduk.rating} (${selectedProduk.terjual} terjual)</span>
+                    <span><i class="fas fa-check-circle" style="color:var(--success)"></i> Stok tersedia</span>
+                    <span><i class="fas fa-truck"></i> ${selectedProduk.harga>100000?'Gratis Ongkir':'Ongkir Rp 10.000'}</span>
+                </div>
+            </div>
+            <div class="detail-harga">Rp ${hargaDiskon.toLocaleString()}${selectedProduk.discount>0?`<span style="font-size:1rem;color:#999;text-decoration:line-through;margin-left:10px">Rp ${selectedProduk.harga.toLocaleString()}</span>`:''}</div>
+            <div class="detail-desc"><strong>Deskripsi Produk:</strong><br>${selectedProduk.deskripsi}<br><br><strong>Spesifikasi:</strong><br>• Kategori: ${selectedProduk.sub}<br>• Kondisi: Baru<br>• Berat: 500gr<br>• Garansi: 7 hari</div>
+        </div>
+        <div class="detail-actions">
+            <button class="btn-wishlist-detail ${isWishlisted?'active':''}" onclick="toggleWishlist(${selectedProduk.id},this)"><i class="fas fa-heart"></i></button>
+            <button class="btn-beli" onclick="addToCart()"><i class="fas fa-shopping-cart"></i> Tambah ke Keranjang</button>
+        </div>`;
+    document.getElementById('detailContent').innerHTML=html;
+    openModal('detailModal');
+}
+
+function closeDetail(){closeModal('detailModal');}
+
+function quickAdd(id){
+    const produk=produkDatabase.find(p=>p.id===id);
+    const existing=cart.find(item=>item.id===id);
+    if(existing){existing.qty++}else{cart.push({...produk,qty:1})}
+    saveCart();
+    updateCartBadge();
+    showToast('Produk ditambahkan ke keranjang!','success');
+    const badge=document.getElementById('cartBadge');
+    badge.style.transform='scale(1.3)';
+    setTimeout(()=>badge.style.transform='scale(1)',200);
+}
+
+function addToCart(){
+    if(!selectedProduk)return;
+    const existing=cart.find(item=>item.id===selectedProduk.id);
+    if(existing){existing.qty++}else{cart.push({...selectedProduk,qty:1})}
+    saveCart();
+    updateCartBadge();
+    closeDetail();
+    showToast('Produk ditambahkan!','success');
+}
+
+function saveCart(){localStorage.setItem('marketpro_cart',JSON.stringify(cart));}
+
+function updateCartBadge(){
+    const badge=document.getElementById('cartBadge');
+    const total=cart.reduce((sum,item)=>sum+item.qty,0);
+    if(total>0){badge.textContent=total;badge.style.display='block'}else{badge.style.display='none'}
+}
+
+function openCart(){
+    renderCart();
+    openModal('cartModal');
+    updateNavActive(2);
+}
+
+function closeCart(){closeModal('cartModal');}
+
+function renderCart(){
+    const container=document.getElementById('cartItems');
+    if(cart.length===0){
+        container.innerHTML=`<div style="text-align:center;padding:40px"><i class="fas fa-shopping-cart" style="font-size:4rem;color:#ddd;margin-bottom:15px"></i><p>Keranjang masih kosong</p><button onclick="closeCart();goHome();" style="margin-top:15px;padding:10px 20px;background:var(--primary);color:white;border:none;border-radius:20px;cursor:pointer">Belanja Sekarang</button></div>`;
+        document.querySelector('.cart-summary').style.display='none';
+        return;
+    }
+    document.querySelector('.cart-summary').style.display='block';
+    container.innerHTML=cart.map((item,index)=>{
+        const harga=item.discount>0?item.harga*(100-item.discount)/100:item.harga;
+        return `<div class="cart-item"><img src="${item.img}" onerror="this.src='https://via.placeholder.com/100?text=${encodeURIComponent(item.nama)}'"><div class="cart-item-info"><h4>${item.nama}</h4><div class="harga">Rp ${(harga*item.qty).toLocaleString()}</div><div class="cart-item-actions"><button class="qty-btn" onclick="updateQty(${index},-1)">-</button><span>${item.qty}</span><button class="qty-btn" onclick="updateQty(${index},1)">+</button></div></div><div class="delete-item" onclick="removeItem(${index})"><i class="fas fa-trash"></i></div></div>`;
+    }).join('');
+    updateCartTotal();
+}
+
+function updateQty(index,change){
+    cart[index].qty+=change;
+    if(cart[index].qty<=0){cart.splice(index,1)}
+    saveCart();
+    renderCart();
+    updateCartBadge();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    saveCart();
+    renderCart();
+    updateCartBadge();
+    showToast('Item dihapus','success');
+}
+
+function updateCartTotal(){
+    const subtotal=cart.reduce((sum,item)=>{
+        const harga=item.discount>0?item.harga*(100-item.discount)/100:item.harga;
+        return sum+(harga*item.qty);
+    },0);
+    const ongkir=parseInt(document.getElementById('ongkirSelect').value)||0;
+    const total=subtotal+ongkir;
+    document.getElementById('subtotalCart').textContent=`Rp ${subtotal.toLocaleString()}`;
+    document.getElementById('totalCart').textContent=`Rp ${total.toLocaleString()}`;
+}
+
+function proceedCheckout(){
+    if(cart.length===0){showToast('Keranjang masih kosong!','error');return}
+    closeCart();
+    document.getElementById('checkoutModal').style.display='flex';
+    setTimeout(()=>document.getElementById('checkoutModal').classList.add('active'),10);
+}
+
+function validatePhone(input){
+    const error=document.getElementById('phoneError');
+    const valid=/^08[0-9]{8,11}$/.test(input.value);
+    error.style.display=valid||input.value.length<3?'none':'block';
+    return valid;
+}
+
+function closeCheckout(){closeModal('checkoutModal');}
+
+function generateInvoice(){
+    const nama=document.getElementById('nama').value.trim();
+    const hp=document.getElementById('hp').value.trim();
+    const alamat=document.getElementById('alamat').value.trim();
+    const catatan=document.getElementById('catatan').value.trim();
+    if(!nama||!hp||!alamat){showToast('Lengkapi data wajib!','error');return}
+    if(!validatePhone({value:hp})){showToast('Nomor HP tidak valid!','error');return}
+    
+    const subtotal=cart.reduce((sum,item)=>{
+        const harga=item.discount>0?item.harga*(100-item.discount)/100:item.harga;
+        return sum+(harga*item.qty);
+    },0);
+    const ongkir=parseInt(document.getElementById('ongkirSelect').value)||0;
+    const total=subtotal+ongkir;
+    const invoiceNumber='INV-'+Date.now();
+    const date=new Date().toLocaleString('id-ID');
+    
+    const html=`<div class="invoice-container">
+        <div class="invoice-header"><div class="invoice-logo"><i class="fas fa-rocket"></i> SUPREME MARKETPLACE</div><div class="invoice-meta">${invoiceNumber}<br>${date}</div><span class="status-badge status-pending">⏳ BELUM DIBAYAR</span></div>
+        <div style="margin-bottom:15px"><strong>Kepada:</strong><br>${nama}<br>${hp}<br>${alamat}${catatan?`<br><small>Catatan: ${catatan}</small>`:''}</div>
+        <div class="invoice-items">${cart.map(item=>{const harga=item.discount>0?item.harga*(100-item.discount)/100:item.harga;return `<div class="invoice-item"><div>${item.nama}<br><small>${item.qty} x Rp ${harga.toLocaleString()}</small></div><div>Rp ${(harga*item.qty).toLocaleString()}</div></div>`}).join('')}<div class="invoice-item" style="border-top:1px solid #ddd;margin-top:10px;padding-top:10px"><span>Ongkos Kirim</span><span>Rp ${ongkir.toLocaleString()}</span></div></div>
+        <div class="invoice-total"><span>TOTAL BAYAR</span><span>Rp ${total.toLocaleString()}</span></div>
+        <div class="invoice-actions"><button class="btn-wa" onclick="sendToWA('${invoiceNumber}',${total},${ongkir})"><i class="fab fa-whatsapp"></i> Bayar via WA</button><button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Print/Simpan</button></div>
+    </div>`;
+    
+    document.getElementById('invoiceResult').innerHTML=html;
+    document.getElementById('invoiceResult').scrollIntoView({behavior:'smooth'});
+}
+
+function sendToWA(invoiceNumber,total,ongkir){
+    const nama=document.getElementById('nama').value;
+    const hp=document.getElementById('hp').value;
+    const alamat=document.getElementById('alamat').value;
+    let pesan=`*ORDER BARU - ${invoiceNumber}*\n\n*Data Pembeli:*\nNama: ${nama}\nNo HP: ${hp}\nAlamat: ${alamat}\n\n*Pesanan:*\n`;
+    cart.forEach(item=>{const harga=item.discount>0?item.harga*(100-item.discount)/100:item.harga;pesan+=`• ${item.nama} (${item.qty}x) = Rp ${(harga*item.qty).toLocaleString()}\n`});
+    pesan+=`\nOngkir: Rp ${ongkir.toLocaleString()}\n*Total: Rp ${total.toLocaleString()}*\n\nMohon konfirmasi pembayaran. Terima kasih!`;
+    window.open(`https://wa.me/6282260040472?text=${encodeURIComponent(pesan)}`,'_blank');
+    cart=[];
+    saveCart();
+    updateCartBadge();
+    showToast('Pesanan dikirim ke WhatsApp!','success');
+    setTimeout(()=>{closeCheckout();goHome()},2000);
+}
+
+function toggleWishlist(id,btn){
+    const index=wishlist.indexOf(id);
+    if(index>-1){wishlist.splice(index,1);showToast('Dihapus dari wishlist','success')}else{wishlist.push(id);showToast('Ditambahkan ke wishlist','success')}
+    localStorage.setItem('marketpro_wishlist',JSON.stringify(wishlist));
+    if(btn){btn.classList.toggle('active')}else{renderProduk(produkDatabase)}
+}
+
+function focusSearch(){
+    document.getElementById('searchInput').focus();
+    window.scrollTo({top:60,behavior:'smooth'});
+}
+
+function searchProduk(query){
+    if(!query){renderProduk(produkDatabase);return}
+    const filtered=produkDatabase.filter(p=>p.nama.toLowerCase().includes(query.toLowerCase())||p.sub.toLowerCase().includes(query.toLowerCase())||p.kat.toLowerCase().includes(query.toLowerCase()));
+    renderProduk(filtered);
+}
+
+function filterProduk(type,btn){
+    document.querySelectorAll('.filter-tag').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    let filtered=produkDatabase;
+    if(type==='promo'){filtered=produkDatabase.filter(p=>p.discount>0)}else if(type!=='all'){filtered=produkDatabase.filter(p=>p.kat.includes(type)||p.sub.toLowerCase().includes(type))}
+    renderProduk(filtered);
+    document.getElementById('produkPage').scrollIntoView({behavior:'smooth'});
+}
+
+function goHome(){
+    document.getElementById('produkPage').scrollIntoView({behavior:'smooth'});
+    updateNavActive(0);
+}
+
+function showKategori(){
+    document.getElementById('kategoriPage').scrollIntoView({behavior:'smooth'});
+    updateNavActive(1);
+}
+
+function updateNavActive(index){
+    document.querySelectorAll('.nav-item').forEach((item,i)=>item.classList.toggle('active',i===index));
+}
+
+function toggleDark(){
+    document.body.classList.toggle('dark-mode');
+    const isDark=document.body.classList.contains('dark-mode');
+    localStorage.setItem('marketpro_dark',isDark);
+    document.getElementById('darkIcon').className=isDark?'fas fa-sun':'fas fa-moon';
+}
+
+function checkDarkMode(){
+    if(localStorage.getItem('marketpro_dark')==='true')document.getElementById('darkIcon').className='fas fa-sun';
+}
+
+function openModal(id){
+    const modal=document.getElementById(id);
+    modal.style.display='flex';
+    setTimeout(()=>modal.classList.add('active'),10);
+    document.body.style.overflow='hidden';
+}
+
+function closeModal(id){
+    const modal=document.getElementById(id);
+    modal.classList.remove('active');
+    setTimeout(()=>{modal.style.display='none';document.body.style.overflow=''},300);
+}
+
+function closeModalOnBackdrop(e,id){if(e.target.id===id)closeModal(id)}
+
+function showToast(message,type='success'){
+    const toast=document.getElementById('toast');
+    const icon=type==='success'?'fa-check-circle':'fa-exclamation-circle';
+    toast.className=`toast ${type}`;
+    toast.innerHTML=`<i class="fas ${icon}"></i> <span>${message}</span>`;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),3000);
+}
+</script>
+
+</body>
+</html>
